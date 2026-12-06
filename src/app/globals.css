@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --color-azul-950: #050b1c;
+  --color-azul-900: #0a1630;
+  --color-azul-800: #112147;
+  --color-azul-700: #1a2f63;
+  --color-azul-300: #93a8d6;
+  --color-oro: #d4af37;
+  --color-oro-claro: #e6c75a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-azul-950);
+  color: #f5f5f5;
+  overflow-x: clip;
+}
+
+/* Textura de grano sobre toda la web */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Zoom lento del fondo del hero */
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+.kenburns {
+  animation: kenburns 24s ease-in-out infinite alternate;
+}
+
+/* Barras del ecualizador */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.15); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq var(--d, 1.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Aparición escalonada */
+@keyframes fadeup {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up {
+  opacity: 0;
+  animation: fadeup 0.6s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .eq-bar, .fade-up { animation: none; }
+  .fade-up { opacity: 1; }
+}
+
+/* Barras que crecen */
+@keyframes crecer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.crecer {
+  transform-origin: left;
+  animation: crecer 0.8s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .crecer { animation: none; }
+}
+
+/* Escalones del podio que suben */
+@keyframes subir {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.subir {
+  transform-origin: bottom;
+  animation: subir 0.7s ease-out both;
+  animation-delay: var(--delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .subir { animation: none; }
+}
+
+/* Barras de carga */
+@keyframes barra-carga {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.barra-carga {
+  transform-origin: bottom;
+  animation: barra-carga 1s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Escudo que late */
+@keyframes latido {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.latido {
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-carga, .latido { animation: none; }
+}
+
+/* Borde neón */
+@property --neon-angulo {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@keyframes neon-giro {
+  from { --neon-angulo: 0deg; }
+  to { --neon-angulo: 360deg; }
+}
+
+/* Capa que rodea al elemento y va detrás de su contenido */
+.neon {
+  position: absolute;
+  inset: calc(var(--neon-grosor, 3px) * -1);
+  border-radius: calc(var(--neon-radio, 1rem) + var(--neon-grosor, 3px));
+  pointer-events: none;
+  animation: neon-giro var(--neon-vel, 6s) linear infinite;
+}
+
+/* La luz: un tramo de color que gira alrededor */
+.neon-luz {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--neon-angulo),
+    transparent 0deg,
+    var(--neon-color, #d4af37) var(--neon-arco, 120deg),
+    transparent var(--neon-arco, 120deg),
+    transparent 180deg,
+    var(--neon-color-2, transparent) calc(180deg + var(--neon-arco, 120deg)),
+    transparent calc(180deg + var(--neon-arco, 120deg)),
+    transparent 360deg
+  );
+}
+
+/* Resplandor: la misma luz, desenfocada */
+.neon-brillo {
+  filter: blur(var(--neon-desenfoque, 18px));
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon { animation: none; }
+}
+
+/* Borde neón ligero (clase para tarjetas) */
+@property --borde-angulo {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes borde-giro {
+  to { --borde-angulo: 360deg; }
+}
+
+.neon-borde {
+  --neon-grosor: 2px;
+  border: var(--neon-grosor) solid transparent;
+  /* Lo que se ve donde la luz no pasa: el azul del borde de siempre */
+  background-color: var(--color-azul-700);
+  background-image:
+    linear-gradient(
+      var(--neon-fondo, var(--color-azul-900)),
+      var(--neon-fondo, var(--color-azul-900))
+    ),
+    conic-gradient(
+      from var(--borde-angulo),
+      transparent 0deg,
+      var(--neon-color, var(--color-oro)) var(--neon-arco-b, 60deg),
+      transparent var(--neon-arco-b, 60deg),
+      transparent 180deg,
+      var(--neon-color, var(--color-oro)) calc(180deg + var(--neon-arco-b, 60deg)),
+      transparent calc(180deg + var(--neon-arco-b, 60deg)),
+      transparent 360deg
+    );
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  animation: borde-giro var(--neon-vel, 7s) linear infinite;
+  box-shadow: 0 0 22px -10px var(--neon-color, var(--color-oro));
+}
+
+.neon-borde:hover {
+  box-shadow: 0 0 30px -6px var(--neon-color, var(--color-oro));
+}
+
+/* Si la tarjeta también lleva "fade-up", se combinan las dos animaciones */
+.fade-up.neon-borde {
+  animation:
+    fadeup 0.6s ease-out forwards,
+    borde-giro var(--neon-vel, 7s) linear infinite;
+  animation-delay: var(--delay, 0s), 0s;
+}
+
+/* La luz solo se mueve al pasar el ratón */
+.neon-borde.neon-quieto:not(:hover) {
+  animation-play-state: paused;
+}
+.fade-up.neon-borde.neon-quieto:not(:hover) {
+  animation-play-state: running, paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-borde,
+  .fade-up.neon-borde {
+    animation: none;
+  }
+  .fade-up.neon-borde {
+    opacity: 1;
+  }
+}
